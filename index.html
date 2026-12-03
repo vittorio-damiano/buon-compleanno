@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buon compleanno ❤️</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100svh; display: grid; place-items: center; padding: 24px;
+    font-family: Georgia, "Times New Roman", serif; color: #fff;
+    background: radial-gradient(circle at 30% 20%, #ff8fab, #c9184a 55%, #590d22);
+    text-align: center; overflow: hidden;
+  }
+  .card { max-width: 520px; position: relative; z-index: 1; }
+  .heart { font-size: 72px; animation: beat 1.4s ease-in-out infinite; display: inline-block; }
+  h1 { font-size: clamp(32px, 8vw, 52px); margin: 16px 0 12px; font-weight: normal; }
+  p { font-size: 19px; line-height: 1.5; opacity: .92; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+  .float { position: fixed; bottom: -40px; font-size: 22px; opacity: .55; animation: up linear infinite; }
+  @keyframes up { to { transform: translateY(-115vh) rotate(25deg); } }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Buon compleanno ciccia</h1>
+    <p>Il tuo regalo si sta ancora preparando…<br>Torna qui tra qualche giorno 💌</p>
+  </div>
+<script>
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('span');
+    h.className = 'float'; h.textContent = '❤';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = 12 + Math.random() * 22 + 'px';
+    h.style.animationDuration = 7 + Math.random() * 8 + 's';
+    h.style.animationDelay = -Math.random() * 12 + 's';
+    document.body.appendChild(h);
+  }
+</script>
+</body>
+</html>
