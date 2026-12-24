@@ -2,41 +2,392 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buon compleanno ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buona Vigilia Ciccia ❤️</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffcdc1">
+<!-- Aggiungendo QUESTA pagina alla Home si installa My&Vi: il manifest fa partire l'icona da /noi/.
+     Così il tutorial resta aperto in Safari e non bisogna mai lasciarlo. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/noi/icons/icon-180.png">
+<link rel="icon" href="/noi/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My&amp;Vi">
+<script>
+  // Rete di sicurezza: se l'iPhone installasse questa pagina invece dell'app, l'icona porta comunque a My&Vi
+  if (navigator.standalone) location.replace('/noi/');
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('regalo-scartato')) document.documentElement.classList.add('aperto', 'subito'); } catch {}
+</script>
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100svh; display: grid; place-items: center; padding: 24px;
-    font-family: Georgia, "Times New Roman", serif; color: #fff;
-    background: radial-gradient(circle at 30% 20%, #ff8fab, #c9184a 55%, #590d22);
-    text-align: center; overflow: hidden;
+  :root {
+    --fg: #3a1410; --muto: #8c4f45; --carta: #fff8f3; --rosso: #e2382a; --rosso-scuro: #b92318;
+    --crema: #fff1dc; --oro: #f3b13c; --linea: rgba(58, 20, 16, .12);
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+    --molla: cubic-bezier(.2, 1.35, .4, 1);
   }
-  .card { max-width: 520px; position: relative; z-index: 1; }
-  .heart { font-size: 72px; animation: beat 1.4s ease-in-out infinite; display: inline-block; }
-  h1 { font-size: clamp(32px, 8vw, 52px); margin: 16px 0 12px; font-weight: normal; }
-  p { font-size: 19px; line-height: 1.5; opacity: .92; }
-  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
-  .float { position: fixed; bottom: -40px; font-size: 22px; opacity: .55; animation: up linear infinite; }
-  @keyframes up { to { transform: translateY(-115vh) rotate(25deg); } }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #ffcdc1; -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100svh; color: var(--fg); font: 17px/1.5 var(--sans);
+    background: #ffcdc1; /* tinta unita: così combacia con le barre di Safari */
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+  }
+  .neve { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  .neve i { position: absolute; top: -12px; border-radius: 50%; background: #fff; animation: cade linear infinite; }
+  @keyframes cade { to { transform: translate3d(var(--dx), 104vh, 0); } }
+
+  main { position: relative; overflow-x: hidden; overflow-x: clip; max-width: 480px; margin: 0 auto; padding: 0 22px calc(env(safe-area-inset-bottom) + 64px); }
+
+  /* ── dedica e regalo ── */
+  .dedica {
+    min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 28px) 0 calc(env(safe-area-inset-bottom) + 64px); text-align: center;
+  }
+  h1 { font: 400 clamp(46px, 14.5vw, 66px)/.98 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+  .nome { white-space: nowrap; }
+  .cuore { width: .74em; height: .67em; margin-left: .2em; vertical-align: -.02em; fill: var(--rosso); transform: rotate(8deg); animation: batte 1.8s ease-in-out infinite; }
+  @keyframes batte { 0%, 40%, 100% { transform: rotate(8deg) scale(1); } 12% { transform: rotate(8deg) scale(1.14); } 24% { transform: rotate(8deg) scale(1); } 32% { transform: rotate(8deg) scale(1.08); } }
+  .dedica > p { margin-top: 16px; font: italic 400 21px/1.35 var(--serif); color: var(--muto); text-wrap: balance; }
+
+  .dono {
+    position: relative; width: 232px; height: 236px; margin: 66px 0 0; padding: 0;
+    border: 0; background: none; cursor: pointer; font: inherit; color: inherit;
+  }
+  .dono::before { content: ""; position: absolute; inset: -100px -60px -60px; background: radial-gradient(closest-side, rgba(255, 246, 235, .95), rgba(255, 246, 235, 0)); }
+  .dono > * { position: absolute; left: 0; }
+  .dono svg { display: block; width: 232px; overflow: visible; }
+  .fondo, .davanti { bottom: 0; }
+  .coperchio { bottom: 132px; transform-origin: 50% 100%; }
+  .sorpresa {
+    left: 50%; bottom: 26px; width: 132px; height: 132px; margin-left: -66px; border-radius: 30px;
+    box-shadow: 0 14px 30px -12px rgba(120, 20, 10, .55); transform: scale(.8);
+  }
+  html.js:not(.aperto) .sorpresa { visibility: hidden; }
+  html.js:not(.aperto) .dono { animation: saltella 2.6s ease-in-out infinite; }
+  @keyframes saltella {
+    0%, 62%, 100% { transform: none; }
+    68% { transform: rotate(-3deg) translateY(-7px); } 74% { transform: rotate(3deg) translateY(-9px); }
+    80% { transform: rotate(-2deg) translateY(-3px); } 86% { transform: rotate(1deg); }
+  }
+  .aperto .dono { cursor: default; }
+  .aperto .sorpresa { transform: translateY(-112px) rotate(-5deg); transition: transform .9s var(--molla) .18s; }
+  .aperto .coperchio { transform: translate(74px, -128px) rotate(38deg); opacity: 0; transition: transform .75s cubic-bezier(.2, .7, .3, 1), opacity .3s ease .42s; }
+  .subito .sorpresa, .subito .coperchio { transition: none; }
+
+  .invito { min-height: 84px; margin-top: 22px; }
+  .invito p { font-size: 17px; color: var(--muto); }
+  .invito strong { display: block; font: 400 27px/1.15 var(--serif); color: var(--fg); letter-spacing: -.01em; }
+  .dopo { display: none; }
+  .aperto .dopo { display: block; } .aperto .prima { display: none; }
+  .bottone {
+    display: inline-block; margin-top: 14px; padding: 13px 22px; border-radius: 99px;
+    background: var(--rosso); color: #fff; font-weight: 600; text-decoration: none;
+    box-shadow: 0 12px 24px -12px rgba(170, 30, 20, .8);
+  }
+  .bottone:active { transform: scale(.97); }
+  .coriandolo { position: fixed; z-index: 9; width: 9px; height: 13px; border-radius: 2px; pointer-events: none; }
+
+  /* ── i passi ── */
+  html.js:not(.aperto) .passi { display: none; }
+  .passi { padding-top: calc(env(safe-area-inset-top) + 26px); }
+  h2 { font: 400 40px/1.02 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+  .intro { margin: 14px 0 26px; }
+  .intro b { font-weight: 600; }
+  ol { list-style: none; padding: 0; display: grid; gap: 14px; }
+  li { padding: 22px 20px 20px; border-radius: 28px; background: var(--carta); box-shadow: 0 18px 36px -30px rgba(120, 30, 20, .7); }
+  .testa { display: grid; grid-template-columns: 44px 1fr; gap: 8px 14px; align-items: start; }
+  .num {
+    width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+    background: #ffe0d6; color: var(--rosso-scuro); font: 400 25px/1 var(--serif);
+  }
+  h3 { padding-top: 6px; font: 400 25px/1.14 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+  .testo { grid-column: 2; margin-top: -4px; color: #5d2f28; }
+  .testo b { font-weight: 600; color: var(--fg); }
+
+  .fatto { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85); }
+  .fatto .num { background: var(--rosso); color: #fff; }
+  .num svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* disegnini: pezzi di schermo dell'iPhone */
+  .schermo { margin-top: 18px; padding: 14px; border-radius: 20px; background: #f1e4de; font: 400 16px/1.2 var(--sans); color: #1d1312; }
+  .ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .barra { display: flex; gap: 8px; align-items: center; }
+  .tondo, .indirizzo { height: 46px; display: grid; place-items: center; background: #fff; border-radius: 99px; }
+  .tondo { flex: none; width: 46px; } .indirizzo { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
+  .indirizzo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+  .indirizzo .qui { overflow: visible; }
+  .vecchia { justify-content: space-between; padding: 0 6px; }
+  .spento { opacity: .32; }
+  .qui { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--rosso); color: #fff; }
+  .qui::after { content: ""; position: absolute; inset: -5px; border: 2.5px solid var(--rosso); border-radius: 50%; animation: pulsa 1.7s ease-out infinite; }
+  @keyframes pulsa { from { transform: scale(.86); opacity: 1; } to { transform: scale(1.38); opacity: 0; } }
+  .riga { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: #fff; border-radius: 14px; }
+  .barra + .riga { margin-top: 10px; }
+  .riga.scelta { box-shadow: 0 0 0 2.5px var(--rosso); font-weight: 600; }
+  .elenco { display: grid; gap: 7px; }
+  .tondi { grid-template-columns: repeat(4, 1fr); justify-items: center; align-items: start; padding: 6px 0 10px; }
+  .ios27 .tondi.v27, .ios26 .tondi.v26 { display: grid; }
+  .tondi i, .tondi .qui { width: 46px; height: 46px; border-radius: 50%; }
+  .tondi i { background: rgba(58, 20, 16, .1); }
+  .tondi > span { display: grid; justify-items: center; gap: 9px; text-align: center; font-size: 13px; line-height: 1.15; }
+  .foglio { background: #fff; border-radius: 16px; overflow: hidden; }
+  .foglio > div { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .foglio > div + div { border-top: 1px solid var(--linea); }
+  .foglio .cima { justify-content: space-between; font-weight: 600; font-size: 15px; }
+  .aggiungi { padding: 8px 14px; border-radius: 99px; background: #0a84ff; color: #fff; box-shadow: 0 0 0 2.5px #fff, 0 0 0 5px var(--rosso); }
+  .foglio img { width: 46px; height: 46px; border-radius: 11px; }
+  .levetta { margin-left: auto; width: 48px; height: 28px; border-radius: 99px; background: #34c759; position: relative; }
+  .levetta::after { content: ""; position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+  .casa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; justify-items: center; }
+  .casa i { width: 100%; max-width: 56px; aspect-ratio: 1; border-radius: 24%; background: rgba(58, 20, 16, .11); }
+  .casa figure { width: 100%; max-width: 56px; text-align: center; font-size: 12px; }
+  .casa img { display: block; width: 100%; border-radius: 24%; margin-bottom: 5px; box-shadow: 0 0 0 2.5px #f1e4de, 0 0 0 5px var(--rosso); }
+
+  .alt { background: var(--rosso); color: #fff; box-shadow: 0 26px 44px -26px rgba(150, 20, 10, .9); }
+  .alt .num { background: #fff; color: var(--rosso); }
+  .alt h3 { font-size: 34px; padding-top: 3px; }
+  .alt .testo { color: #ffe9e2; } .alt .testo b { color: #fff; }
+  .alt .testo + .testo { margin-top: 10px; }
+  .chiedi { margin-top: 18px; padding: 18px; border-radius: 20px; background: var(--crema); color: var(--fg); text-align: center; }
+  .chiedi strong { display: block; font: 400 25px/1.16 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+  .chiedi span { display: block; margin-top: 8px; color: var(--muto); font-size: 16px; }
+
+  /* versione di iPhone: si vede solo il disegno giusto */
+  .v { display: none; }
+  .ios27 .v27, .ios26 .v26, .ios18 .v18 { display: block; }
+  .ios27 .barra.v27, .ios26 .barra.v26, .ios18 .barra.v18 { display: flex; }
+  .ios18 .condividi, .ios18 .foglio .nuovi, .ios18 .nuovi { display: none; }
+  .ios27 span.v27, .ios26 span.v26, .ios18 span.v18 { display: inline; }
+
+  .avviso { margin-bottom: 18px; padding: 16px 18px; border-radius: 20px; background: var(--crema); box-shadow: 0 0 0 2px var(--oro); }
+  .avviso[hidden] { display: none; }
+  .avviso button { margin-top: 10px; padding: 10px 16px; border: 0; border-radius: 99px; background: var(--fg); color: #fff; font: 600 15px var(--sans); cursor: pointer; }
+
+  .aiuto { margin-top: 26px; }
+  .aiuto h4 { font: 400 24px/1.2 var(--serif); margin-bottom: 6px; }
+  details { border-top: 1px solid rgba(58, 20, 16, .18); }
+  summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+  details p { padding: 0 0 16px; color: #5d2f28; }
+  :focus-visible { outline: 3px solid var(--rosso-scuro); outline-offset: 4px; border-radius: 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .neve { display: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="heart">❤️</div>
-    <h1>Buon compleanno ciccia</h1>
-    <p>Il tuo regalo si sta ancora preparando…<br>Torna qui tra qualche giorno 💌</p>
-  </div>
+<div class="neve" aria-hidden="true"></div>
+
+<main>
+  <section class="dedica">
+    <h1>Buona Vigilia<br><span class="nome">Ciccia<svg class="cuore" viewBox="0 0 32 29" role="img" aria-label="cuore rosso"><path d="M16 28.200C6.200 21.300 1 15.700 1 9.300 1 4.500 4.700 1 9.100 1c2.800 0 5.300 1.400 6.900 3.800C17.600 2.400 20.100 1 22.900 1 27.300 1 31 4.500 31 9.300c0 6.400-5.200 12-15 18.900z"/></svg></span></h1>
+    <p>Questo è il mio penultimo regalo per te.</p>
+
+    <button class="dono" type="button" aria-label="Scarta il regalo">
+      <span class="fondo"><svg viewBox="0 0 232 150" aria-hidden="true"><path d="M20 10h192v110H20z" fill="#8f170e"/></svg></span>
+      <img class="sorpresa" src="/noi/icons/icon-512.png" alt="" width="132" height="132">
+      <span class="davanti"><svg viewBox="0 0 232 132" aria-hidden="true">
+        <path d="M18 0h196v120a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12z" fill="#e2382a"/>
+        <path d="M18 0h196v14H18z" fill="#b92318" opacity=".55"/>
+        <path d="M100 0h32v132h-32z" fill="#fff1dc"/>
+        <g transform="rotate(-9 170 74)"><path d="M146 58h50a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6h-50l-12-18z" fill="#f3b13c"/><circle cx="146" cy="76" r="3" fill="#b92318"/><text x="175" y="81" text-anchor="middle" font-family="ui-serif, New York, Georgia, serif" font-style="italic" font-size="15" fill="#3a1410">Ciccia</text></g>
+      </svg></span>
+      <span class="coperchio"><svg viewBox="0 0 232 104" aria-hidden="true">
+        <path d="M112 62C84 62 50 52 52 26 54 2 92 6 116 58z" fill="#fff1dc"/><path d="M108 56C92 50 68 42 69 28 70 16 92 22 108 56z" fill="#e9c79c"/>
+        <path d="M120 62c28 0 62-10 60-36-2-24-40-20-64 32z" fill="#fff1dc"/><path d="M124 56c16-6 40-14 39-28-1-12-23-6-39 28z" fill="#e9c79c"/>
+        <path d="M14 62h204a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V70a8 8 0 0 1 8-8z" fill="#f04a3a"/>
+        <path d="M98 62h36v42H98z" fill="#fff8ec"/><rect x="101" y="46" width="30" height="24" rx="9" fill="#fff8ec"/>
+      </svg></span>
+    </button>
+
+    <div class="invito" aria-live="polite">
+      <p class="prima">Toccalo per scartarlo</p>
+      <div class="dopo">
+        <strong>È un’app. Solo nostra.</strong>
+        <a class="bottone" href="#passi">Mettila sul telefono</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="passi" id="passi">
+    <div class="avviso" id="avviso" hidden></div>
+    <h2>Sei passi,<br>uno è già fatto</h2>
+    <p class="intro">Alla fine vedrai una pagina che chiede email e password: <b>non inserirle ancora</b>. Prima leggi tutto, poi parti dal passo 2.</p>
+
+    <ol>
+      <li class="fatto">
+        <div class="testa">
+          <span class="num"><svg viewBox="0 0 24 24" role="img" aria-label="1, fatto"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span>
+          <h3>Inquadra il QR</h3>
+          <p class="testo">Se stai leggendo qui, l’hai già fatto. Bravissima.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="testa">
+          <span class="num">2</span>
+          <h3>Tocca <span class="v v27">le lineette</span><span class="v v26">i tre puntini</span><span class="v v18">il quadratino con la freccia</span></h3>
+          <p class="testo"><span class="v v27">Sono in basso, accanto all’indirizzo. Si apre un menu: scegli <b>Condividi</b>.</span><span class="v v26">Sono in basso a destra, accanto all’indirizzo. Si apre un menu: scegli <b>Condividi</b>.</span><span class="v v18">È in basso, al centro. Se la barra è sparita, scorri un po’ verso l’alto.</span></p>
+        </div>
+        <div class="schermo" aria-hidden="true">
+          <div class="barra v v27">
+            <span class="tondo spento"><svg class="ico" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></span>
+            <span class="indirizzo"><span class="qui"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14M5 12.5h14M5 17h9"/></svg></span><span class="spento">github.io</span><svg class="ico spento" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 1-2.2-4.9M16.8 3.6v3.9h-3.9"/></svg></span>
+            <span class="tondo spento"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.500 8.500V7A2.500 2.500 0 0 0 13 4.500H7A2.500 2.500 0 0 0 4.500 7v6A2.500 2.500 0 0 0 7 15.500h1.500"/></svg></span>
+          </div>
+          <div class="barra v v26">
+            <span class="tondo spento"><svg class="ico" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.500 6.500"/></svg></span>
+            <span class="indirizzo spento"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14M5 12.500h14M5 17h9"/></svg><span>github.io</span><svg class="ico" viewBox="0 0 24 24"><path d="M18.500 12a6.500 6.500 0 1 1-2.200-4.900M16.800 3.600v3.900h-3.900"/></svg></span>
+            <span class="tondo"><span class="qui"><svg class="ico" viewBox="0 0 24 24" style="stroke-width:3.4"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg></span></span>
+          </div>
+          <div class="barra vecchia v v18">
+            <svg class="ico spento" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg>
+            <svg class="ico spento" viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg>
+            <span class="qui"><svg class="ico" viewBox="0 0 24 24"><path d="M12 14.500V3.800M8.300 7.300L12 3.600l3.700 3.700M8.500 10.500H6.800v9.700h10.400v-9.700h-1.700"/></svg></span>
+            <svg class="ico spento" viewBox="0 0 24 24"><path d="M12 6.500C10 4.800 7 4.800 4 5.600v12.600c3-.8 6-.8 8 .9 2-1.700 5-1.700 8-.9V5.600c-3-.8-6-.8-8 .9zM12 6.500v12.600"/></svg>
+            <svg class="ico spento" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 8.500V7A2.500 2.500 0 0 0 13 4.500H7A2.500 2.500 0 0 0 4.500 7v6A2.500 2.500 0 0 0 7 15.500h1.500"/></svg>
+          </div>
+          <div class="riga scelta condividi"><svg class="ico" viewBox="0 0 24 24"><path d="M12 14.500V3.800M8.300 7.300L12 3.600l3.700 3.700M8.500 10.500H6.800v9.700h10.400v-9.700h-1.700"/></svg>Condividi</div>
+        </div>
+      </li>
+
+      <li>
+        <div class="testa">
+          <span class="num">3</span>
+          <h3>Scegli “Aggiungi alla schermata Home”</h3>
+          <p class="testo"><span class="v v27 v26">Gioca a nascondino: tocca prima <b>Visualizza altro</b>, il tondo con la freccina in giù. Poi la trovi nell’elenco.</span><span class="v v18">Scorri in giù finché la trovi nell’elenco.</span></p>
+        </div>
+        <div class="schermo elenco" aria-hidden="true">
+          <div class="tondi v v27 v26"><i></i><i></i><i></i><span><span class="qui"><svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5.5 9.500l6.500 6 6.500-6"/></svg></span>Visualizza altro</span></div>
+          <div class="riga spento"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4.500l2.300 4.900 5.300.7-3.900 3.700 1 5.300-4.700-2.600-4.700 2.600 1-5.300-3.900-3.700 5.300-.7z"/></svg>Aggiungi ai preferiti</div>
+          <div class="riga scelta"><svg class="ico" viewBox="0 0 24 24"><rect x="4.500" y="4.500" width="15" height="15" rx="4"/><path d="M12 8.800v6.400M8.800 12h6.400"/></svg>Aggiungi alla schermata Home</div>
+        </div>
+      </li>
+
+      <li>
+        <div class="testa">
+          <span class="num">4</span>
+          <h3>Controlla le facce, poi “Aggiungi”</h3>
+          <p class="testo">Devono esserci due tipi loschi con la maschera. Siamo noi.<span class="nuovi"> Lascia acceso <b>Apri come app web</b>.</span></p>
+        </div>
+        <div class="schermo" aria-hidden="true">
+          <div class="foglio">
+            <div class="cima"><span>Aggiungi a Home</span><span class="aggiungi">Aggiungi</span></div>
+            <div><img src="/noi/icons/icon-180.png" alt="" loading="lazy">My&amp;Vi</div>
+            <div class="nuovi">Apri come app web<span class="levetta"></span></div>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <div class="testa">
+          <span class="num">5</span>
+          <h3>Apri My&amp;Vi</h3>
+          <p class="testo">L’iPhone ti porta da solo alla schermata Home. Cerca le nostre facce: da oggi si entra sempre da lì.</p>
+        </div>
+        <div class="schermo casa" aria-hidden="true"><i></i><i></i><figure><img src="/noi/icons/icon-180.png" alt="" loading="lazy">My&amp;Vi</figure><i></i></div>
+      </li>
+
+      <li class="alt">
+        <div class="testa">
+          <span class="num">6</span>
+          <h3>Ferma lì!</h3>
+          <p class="testo">Ecco la pagina con <b>email e password</b>. Non tirare a indovinare.</p>
+        </div>
+        <div class="chiedi">
+          <strong>Le credenziali devi chiederle al tuo fidanzatino</strong>
+          <span>Accetta solo pagamenti in baci.</span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="aiuto">
+      <h4>Qualcosa non torna?</h4>
+      <details>
+        <summary>Il simbolo del passo 2 non c’è</summary>
+        <p>Cerca nella barra di Safari tre lineette, tre puntini oppure un quadratino con una freccia in su: portano tutti a <b>Condividi</b>. Se la barra non si vede, scorri un po’ verso l’alto.</p>
+      </details>
+      <details>
+        <summary>Non trovo “Aggiungi alla schermata Home”</summary>
+        <p>Forse questa pagina si è aperta dentro un’altra app. Cerca una piccola bussola per aprirla in Safari, oppure inquadra di nuovo il QR con la <b>Fotocamera</b>.</p>
+      </details>
+      <details>
+        <summary>Altro</summary>
+        <p>C’è l’assistenza clienti: è seduta vicino a te, o quasi.</p>
+      </details>
+    </div>
+
+  </section>
+</main>
+
 <script>
-  for (let i = 0; i < 18; i++) {
-    const h = document.createElement('span');
-    h.className = 'float'; h.textContent = '❤';
-    h.style.left = Math.random() * 100 + 'vw';
-    h.style.fontSize = 12 + Math.random() * 22 + 'px';
-    h.style.animationDuration = 7 + Math.random() * 8 + 's';
-    h.style.animationDelay = -Math.random() * 12 + 's';
-    document.body.appendChild(h);
+(() => {
+  const html = document.documentElement;
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ua = navigator.userAgent;
+
+  // Quale disegno mostrare: da iOS 26 il numero giusto è quello di Safari ("Version/…"), non quello del sistema
+  const versione = Number((ua.match(/Version\/(\d+)/) || [])[1]) || 27;
+  html.classList.add(versione >= 27 ? 'ios27' : versione === 26 ? 'ios26' : 'ios18');
+
+  const avviso = document.getElementById('avviso');
+  const iphone = /iPhone|iPod/.test(ua);
+  if (iphone && /CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line\//.test(ua)) {
+    avviso.hidden = false;
+    avviso.innerHTML = '<b>Questa pagina va aperta con Safari.</b> Copia l’indirizzo e incollalo lì.<br><button type="button">Copia l’indirizzo</button>';
+    avviso.querySelector('button').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(location.origin + location.pathname); e.target.textContent = 'Copiato'; }
+      catch { prompt('Copia questo indirizzo:', location.origin + location.pathname); }
+    });
+  } else if (!iphone) {
+    avviso.hidden = false;
+    avviso.innerHTML = '<b>Questi passi si fanno dall’iPhone.</b> Inquadra il QR con la Fotocamera del telefono.';
   }
+
+  if (!fermo) {
+    const neve = document.querySelector('.neve');
+    for (let i = 0; i < 26; i++) {
+      const f = document.createElement('i');
+      const d = 4 + Math.random() * 7;
+      f.style.cssText = `left:${Math.random() * 100}%;width:${d}px;height:${d}px;opacity:${.45 + Math.random() * .5};--dx:${Math.random() * 90 - 45}px;animation-duration:${9 + Math.random() * 11}s;animation-delay:${-Math.random() * 20}s`;
+      neve.appendChild(f);
+    }
+  }
+
+  const dono = document.querySelector('.dono');
+  if (html.classList.contains('aperto')) dono.disabled = true;
+  dono.addEventListener('click', () => {
+    if (html.classList.contains('aperto')) return;
+    html.classList.add('aperto');
+    dono.disabled = true;
+    try { localStorage.setItem('regalo-scartato', '1'); } catch {}
+    if (fermo) return;
+    const r = dono.getBoundingClientRect();
+    const colori = ['#e2382a', '#fff1dc', '#f3b13c', '#ff8fb1', '#ffffff', '#7c4dff'];
+    for (let i = 0; i < 44; i++) {
+      const c = document.createElement('i');
+      c.className = 'coriandolo';
+      c.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + 96}px;background:${colori[i % colori.length]}`;
+      document.body.appendChild(c);
+      const x = (Math.random() - .5) * 330, su = -110 - Math.random() * 190;
+      c.animate([
+        { transform: 'translate(-50%, -50%)', opacity: 1, easing: 'cubic-bezier(.15, .7, .4, 1)' },
+        { transform: `translate(${x * .75}px, ${su}px) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: .38, easing: 'cubic-bezier(.5, 0, .9, .6)' },
+        { transform: `translate(${x}px, ${su + 420}px) rotate(${Math.random() * 1080}deg)`, opacity: 0 },
+      ], { duration: 1700 + Math.random() * 900 }).finished.then(() => c.remove());
+    }
+  });
+
+  document.querySelector('.bottone').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('passi').scrollIntoView({ behavior: fermo ? 'auto' : 'smooth' });
+  });
+})();
 </script>
 </body>
 </html>
